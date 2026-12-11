@@ -6185,6 +6185,12 @@
       "anchor": "notes"
     }
   },
+  "plugins/dev-team/skills/shortcut-ledger/SKILL.md": {
+    "Steps": {
+      "summary": "1.",
+      "anchor": "steps"
+    }
+  },
   "plugins/dev-team/skills/source-verification/SKILL.md": {
     "Procedure": {
       "summary": "Run `extract_claims(text)` from",

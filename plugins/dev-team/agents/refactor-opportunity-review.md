@@ -82,8 +82,14 @@ Return `{"status": "skip", "issues": [], "summary": "No refactoring candidates i
   operation (min, max, sum, copy, reverse, clamp) the project's language provides
   as one call — map via the language cheat-sheet in
   `${CLAUDE_PLUGIN_ROOT}/knowledge/design-smells.md#reinvented-built-in-cheat-sheet`.
-- Reinvented helper: an inline computation duplicates a named function already
-  defined in the same module/changed files (call it instead).
+- Reinvented helper: an inline computation or a new function duplicates a named
+  function already defined anywhere in the repository (call it instead). Look
+  past the changed files: search for the concept with CodeGraph/Repowise, else
+  Grep. Cite the existing symbol's `file:line`.
+- Reinvented dependency: new code re-implements what a dependency already
+  declared in the project's manifest (`package.json`, `pyproject.toml`,
+  `go.mod`, `*.csproj`, `pom.xml`) provides. Cite the manifest entry and the
+  dependency's function. Never suggest adding a new dependency.
 - Recognize the *concept* and map to the local language — never pattern-match one
   language's syntax. Honor the cheat-sheet's "What NOT to flag" (Go <1.21 has no
   `min`/`max`; documented hot-path loops → confidence `none`). Severity
@@ -119,6 +125,7 @@ After producing findings, run the shared challenger loop in `${CLAUDE_PLUGIN_ROO
 - Are there feature-envy or primitive-obsession opportunities you walked past as "just how the code is"?
 - For each reinvented-built-in finding, did you confirm the built-in exists in the project's language *and version* (Go <1.21 has no `min`/`max`), and that the hand-rolled form isn't a documented hot-path optimization?
 - For each reinvented-helper finding, did you point at the existing named function it duplicates?
+- For each new function, did you search the whole repository and the declared dependencies for one that already does the job — not only the changed files?
 - Did you map the smell to the local language by concept rather than matching one language's syntax?
 
 Append confidence level (High/Medium/Low) to the `summary` field.

@@ -169,8 +169,11 @@ Analyze the diff against the base branch (`git diff <base>...HEAD`) and commit h
   - **Untested regions**: read `baseline-coverage.json` / `coverage-history.json`
     if present; otherwise "not measured — no coverage tool detected."
   - **Residual risks**: derived-first from `.claude/metrics/review-value.jsonl` entries
-    with `outcome: "escalated"`, gate-bypass audit lines, and negative coverage
-    deltas; "None identified" only when all derived sources are empty.
+    with `outcome: "escalated"`, gate-bypass audit lines, negative coverage
+    deltas, and declared shortcuts this diff adds —
+    `python3 "${CLAUDE_PLUGIN_ROOT}/skills/shortcut-ledger/scripts/shortcut_ledger.py" --since <base>`
+    lists each one as `file:line — limit — upgrade trigger`;
+    "None identified" only when all derived sources are empty.
   - This command assembles from its own runtime's live data — it never reads a
     handoff file from a prior `/build` run, so running `/pr` standalone still
     produces a complete (possibly more-degraded) bundle.

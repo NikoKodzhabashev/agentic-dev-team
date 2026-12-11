@@ -151,6 +151,7 @@ Skills are reusable knowledge modules in `.claude/skills/` that agents reference
 | Quality Gate Pipeline | `skills/quality-gate-pipeline/SKILL.md` | 2,557 | All agents |
 | Quality Targets Converge | `skills/quality-targets-converge/SKILL.md` | ~5,540 | `/test-improve` (Phase 8), QA Engineer, Software Engineer |
 | Semantic Duplication Scan | `skills/semantic-duplication-scan/SKILL.md` | ~3,163 | Orchestrator, Software Engineer, Architect |
+| Shortcut Ledger | `skills/shortcut-ledger/SKILL.md` | ~436 | `/shortcut-ledger` command, `/pr` (evidence bundle residual risks) |
 | Source Verification | `skills/source-verification/SKILL.md` | ~2,300 | `/source-verification` command, doc-review |
 | Specs | `skills/specs/SKILL.md` | ~3,811 | Product Manager, Architect, QA Engineer, Orchestrator |
 | Speculative Build | `skills/speculative-build/SKILL.md` | ~5,388 | `/build` command |

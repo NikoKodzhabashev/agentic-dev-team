@@ -42,6 +42,7 @@ categories:
         semgrep-analyze,
         semantic-scan,
         semantic-duplication-scan,
+        shortcut-ledger,
         static-analysis-integration,
         frontend-architecture,
       ]

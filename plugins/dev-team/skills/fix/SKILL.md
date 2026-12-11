@@ -262,8 +262,13 @@ describes. Run it.
 - Only when the test fails for the reproduced reason does the cycle proceed
   to (b).
 
-**(b) GREEN.** Apply the cycle's minimal fix, as described by its
-`**GREEN**:` line. Re-run the same test.
+**(b) GREEN.** Before editing, list what the fix reaches — callers, tests,
+fixtures, config, public exports, `none` for an empty category — and put the
+list in the cycle's commit message body under `Reach:`. Then apply the
+cycle's minimal fix, as described by its `**GREEN**:` line, following the
+software engineer's Reuse First and Declared Shortcuts reflexes
+([Per-Edit Authoring Discipline](../../agents/software-engineer.md#per-edit-authoring-discipline)).
+Re-run the same test.
 
 - If it still fails, stop and report that the fix attempt was unsuccessful.
   Do not proceed to the next cycle.
